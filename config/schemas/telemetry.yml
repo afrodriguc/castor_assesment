@@ -1,0 +1,59 @@
+# ════════════════════════════════════════════════════════════
+# Schema Registry · Telemetry
+# ════════════════════════════════════════════════════════════
+# Contrato versionado del archivo CSV de telemetría.
+# El pipeline compara el header del archivo contra este contrato:
+# - Columna esperada que falta → FAIL
+# - Columna nueva no declarada → WARN + guardar en _extra_columns
+# - Tipo incompatible detectado → FAIL
+# ════════════════════════════════════════════════════════════
+
+name: telemetry
+version: 1
+source_format: csv
+delimiter: ","
+encoding: utf-8
+
+# Columnas declaradas del contrato actual
+columns:
+  - name: device_id
+    type: string
+    required: true
+    nullable: false
+    max_length: 64
+
+  - name: event_ts
+    type: timestamp
+    required: true
+    nullable: false
+    format: "%Y-%m-%dT%H:%M:%S%z"
+
+  - name: metric_name
+    type: string
+    required: true
+    nullable: false
+    max_length: 128
+
+  - name: metric_value
+    type: numeric
+    required: true
+    nullable: true # se permite nulo aquí, no es crítico
+
+  - name: payload
+    type: json
+    required: false
+    nullable: true
+
+# Claves críticas para DQ (no pueden tener más de N% de nulos)
+critical_keys:
+  - device_id
+  - event_ts
+
+# Umbral de nulos tolerado antes de fallar el pipeline
+null_threshold_pct: 5.0
+
+# FK lógicas a validar contra dimensiones
+foreign_keys:
+  - column: device_id
+    references: silver.dim_device.device_id
+    on_violation: quarantine # quarantine | fail | warn
