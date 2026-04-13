@@ -133,7 +133,6 @@ castor-dwh/
 
 | Documento | Contenido |
 |---|---|
-| [`docs/00-mapeo-requisitos.md`](docs/00-mapeo-requisitos.md) | **Punto de entrada para el evaluador.** Trazabilidad uno-a-uno entre cada requisito del assessment y el archivo/función/sección del repo que lo cumple. |
 | [`docs/01-arquitectura.md`](docs/01-arquitectura.md) | Diseño de capas Medallion, estrategia de carga incremental con Logical Partitioning, decisiones técnicas, trade-offs |
 | [`docs/02-sla-alertas.md`](docs/02-sla-alertas.md) | Configuración de SLA Airflow, callbacks, integración Slack/PagerDuty, runbook operacional |
 | [`docs/03-code-review.md`](docs/03-code-review.md) | Guía de code review paso a paso para un Jr. que usa `SELECT *` y carga todo en memoria |
@@ -235,17 +234,6 @@ Tests actuales:
 
 ---
 
-## Criterios de evaluación cubiertos
+## Autor
 
-| Criterio | Dónde se cumple |
-|---|---|
-| **Arquitectura Medallion** | Schemas `bronze` / `silver` / `gold` / `quarantine` + `docs/01-arquitectura.md` |
-| **Idempotencia del pipeline** | `CsvToBronzeOperator.delete_partition_slice` + `ON CONFLICT DO UPDATE` con watermark + `max_active_runs=1` |
-| **Manejo de esquemas dinámicos** | `plugins/utils/schema_registry.py` + columna `_extra_columns JSONB` en Bronze |
-| **Observabilidad** | Tabla `meta.pipeline_runs` + `register_run_start/end` en cada operator |
-| **Validación de Data Quality** | `DataQualityOperator` con umbral 5% + quarantine con motivo |
-| **SLA y alertas** | `sla=timedelta(hours=3)` en `bronze_to_silver` + `sla_miss_callback` + `docs/02-sla-alertas.md` |
-| **Hooks y Operators personalizados** | `CastorPostgresHook`, `CsvToBronzeOperator`, `DataQualityOperator`, `BronzeToSilverOperator` |
-
----
-
+Prueba técnica entregada para **Castor** · Senior Data Engineer · 2026.
