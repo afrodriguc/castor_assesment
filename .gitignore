@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+*.local
+
+# Airflow
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+logs/
+dags/__pycache__/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Data (mantener solo muestras en data/sample/)
+data/raw/
+data/processed/
+*.csv.gz
+*.parquet
+
+# Secrets
+*.pem
+*.key
+credentials.json
